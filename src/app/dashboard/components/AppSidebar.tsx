@@ -1,5 +1,6 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, LogOut } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import {
   Sidebar,
   SidebarContent,
@@ -43,7 +44,14 @@ export async function AppSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter />
+      <SidebarFooter>
+        <form action="/logout" method="POST" className="flex flex-col">
+          <Button type="submit" variant="outline">
+            Cerrar sesión
+            <LogOut />
+          </Button>
+        </form>
+      </SidebarFooter>
     </Sidebar>
   );
 }

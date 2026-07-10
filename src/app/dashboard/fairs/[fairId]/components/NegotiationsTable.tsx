@@ -24,14 +24,14 @@ export async function NegotiationsTable({ fairId }: { fairId: string }) {
       <div>
         <h3 className="font-medium text-lg">Detalle de Negociaciones</h3>
         <p className="mt-1 text-muted-foreground text-sm">
-          Total de contactos: {contacts.length} | Negociaciones concretadas:{" "}
-          {contactsWithSales.length}
+          Total de contactos: <b>{contacts.length}</b> | Negociaciones
+          concretadas: <b>{contactsWithSales.length}</b>
         </p>
       </div>
 
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-muted hover:bg-muted">
             <TableHead>Contacto</TableHead>
             <TableHead>Potencial</TableHead>
             <TableHead>Monto de venta</TableHead>

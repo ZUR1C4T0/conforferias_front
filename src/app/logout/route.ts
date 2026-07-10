@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import type { NextRequest } from "next/server";
 import { axiosInstance } from "@/lib/axios";
 
-export async function GET(_: NextRequest) {
+export async function POST(_: NextRequest) {
   const cookiesStore = await cookies();
   try {
     const token = cookiesStore.get("accessToken")?.value;

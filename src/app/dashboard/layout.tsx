@@ -1,7 +1,5 @@
-import { LogOut } from "lucide-react";
-import Link from "next/link";
 import type { PropsWithChildren } from "react";
-import { Button } from "@/components/ui/button";
+import { ModeToggle } from "@/components/mode-toggle";
 import { Separator } from "@/components/ui/separator";
 import {
   SidebarInset,
@@ -21,12 +19,9 @@ export default async function DashboardLayout({ children }: PropsWithChildren) {
             orientation="vertical"
             className="mr-2 data-[orientation=vertical]:h-4"
           />
-          <Button variant="outline" className="ms-auto" asChild>
-            <Link href="/logout" prefetch={false}>
-              Cerrar sesión
-              <LogOut />
-            </Link>
-          </Button>
+          <div className="ms-auto flex items-center gap-2">
+            <ModeToggle />
+          </div>
         </header>
         <main className="container max-w-(--breakpoint-md) py-4">
           {children}
