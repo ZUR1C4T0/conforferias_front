@@ -31,14 +31,20 @@ export default async function FairPage({ params }: NextPageContext) {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="@container flex flex-col gap-6">
       <header className="flex items-center gap-4">
         <Button variant="ghost" asChild>
           <Link href="./">
             <ArrowLeft data-icon="inline-start" />
           </Link>
         </Button>
-        <Image src={fair.logoUrl} alt={fair.name} width={40} height={40} />
+        <Image
+          src={fair.logoUrl}
+          alt={fair.name}
+          width={40}
+          height={40}
+          className="aspect-square object-contain"
+        />
         <h1 className="scroll-m-20 font-semibold text-2xl tracking-tight">
           {fair.name}
         </h1>

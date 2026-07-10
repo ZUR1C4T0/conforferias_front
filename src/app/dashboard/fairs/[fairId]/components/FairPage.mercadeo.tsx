@@ -1,4 +1,12 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
   Item,
   ItemContent,
@@ -11,6 +19,8 @@ import AchievementsTable from "./AchievementsTable";
 import { CompetitorsTableMercadeo } from "./CompetitorsTable.mercadeo";
 import DAFOTable from "./DAFOTable";
 import ImprovementAreasTable from "./ImprovementAreasTable";
+import { Negotiations } from "./Negotiations";
+import { NegotiationsTable } from "./NegotiationsTable";
 import { ProfileVisitorsGraph } from "./ProfileVisitorsGraph";
 import { Valoration } from "./Valoration";
 import { VisitorsCitiesGraph } from "./VisitorsCitiesGraph";
@@ -45,7 +55,7 @@ export default async function FairPageMercadeo({ fair }: { fair: Fair }) {
 
   return (
     <>
-      <ItemGroup className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <ItemGroup className="grid @lg:grid-cols-3 @md:grid-cols-2 grid-cols-1 gap-6">
         <Item variant="muted">
           <ItemContent className="text-center">
             <ItemDescription>Visitantes Nacionales</ItemDescription>
@@ -99,6 +109,29 @@ export default async function FairPageMercadeo({ fair }: { fair: Fair }) {
             profiles={visitors.profiles}
             total={visitors.total}
           />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Negociaciones concretadas</CardTitle>
+          <CardAction>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button size="sm" variant="outline">
+                  Ver más
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[calc(100%-10rem)] xl:max-w-[calc(100%-20rem)]">
+                <div className="no-scrollbar -mx-4 max-h-[70vh] overflow-y-auto px-4">
+                  <NegotiationsTable fairId={fair.id} />
+                </div>
+              </DialogContent>
+            </Dialog>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <Negotiations fairId={fair.id} />
         </CardContent>
       </Card>
 

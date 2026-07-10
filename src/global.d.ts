@@ -1,4 +1,9 @@
-import type { ActionStatus, ActivityType, DafoType } from "./lib/constants";
+import type {
+  ActionStatus,
+  ActivityType,
+  Amount,
+  DafoType,
+} from "./lib/constants";
 
 declare global {
   interface NextPageContext {
@@ -64,6 +69,10 @@ declare global {
     city: string | null;
     estimatedPotential: Potential;
     createdById: string;
+    createdBy: {
+      id: string;
+      fullName: string;
+    };
     createdAt: string;
     updatedAt: string;
     profile: {
