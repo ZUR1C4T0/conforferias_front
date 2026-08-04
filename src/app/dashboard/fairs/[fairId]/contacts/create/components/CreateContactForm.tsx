@@ -52,7 +52,11 @@ export const schema = z.object({
   company: z.string().nullable(),
   companyNit: z.string().nullable(),
   country: z.string().nonempty("País es obligatorio"),
-  city: z.string().nullable(),
+  city: z
+    .string()
+    .trim()
+    .transform((val) => val || null)
+    .nullable(),
   estimatedPotential: z.enum(Potential),
   amount: z.enum(Amount).optional().nullable(),
 });
