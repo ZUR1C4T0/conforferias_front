@@ -12,7 +12,7 @@ export async function updateEvaluation(
 ) {
   try {
     await secureFetch({
-      url: `/fairs/${fairId}/evaluation`,
+      url: `/fairs/${fairId}/evaluations`,
       method: "PUT",
       data,
     });
